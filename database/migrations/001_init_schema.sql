@@ -1,6 +1,6 @@
 -- ============================================================================
 -- Migration 001: Initial 3NF Schema (8 Core Domain Tables)
--- FreshOrder B2B Platform (Nhóm 02 – QLDA CNTT)
+-- FreshOrder B2B Platform (Nhóm 02 - QLDA CNTT)
 -- PostgreSQL 15+ (Supabase compatible)
 -- ============================================================================
 

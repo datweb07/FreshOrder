@@ -1,23 +1,59 @@
 {
   "info": {
-    "name": "FreshOrder B2B API (Nhóm 02 – QLDA CNTT)",
+    "name": "FreshOrder B2B API (Nhóm 02 - QLDA CNTT)",
     "_postman_id": "7e91dd7a-freshorder-api-v1",
     "description": "Bộ sưu tập kiểm thử đầy đủ REST API FreshOrder (Giai đoạn 2): Health, Auth (FR-01), Catalog (FR-02), Orders & Re-order (FR-03..FR-05, FR-09), VietQR & SePay Webhook (FR-06), Debt (FR-10), Admin NCC (FR-07..FR-09).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:4000" },
-    { "key": "restToken", "value": "" },
-    { "key": "restRefreshToken", "value": "" },
-    { "key": "adminToken", "value": "" },
-    { "key": "sepayApiKey", "value": "change_me_sepay_webhook_api_key" },
-    { "key": "orderId", "value": "" },
-    { "key": "orderCodeNoDash", "value": "FO1005" },
-    { "key": "productTomatoId", "value": "44444444-4444-4444-8444-000000000006" },
-    { "key": "productCaiNgotId", "value": "44444444-4444-4444-8444-000000000005" },
-    { "key": "orderFO1002Id", "value": "55555555-5555-4555-8555-000000001002" },
-    { "key": "restaurantBId", "value": "22222222-2222-4222-8222-000000000002" },
-    { "key": "categoryRauId", "value": "33333333-3333-4333-8333-000000000001" }
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "restToken",
+      "value": ""
+    },
+    {
+      "key": "restRefreshToken",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "sepayApiKey",
+      "value": "change_me_sepay_webhook_api_key"
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "orderCodeNoDash",
+      "value": "FO1005"
+    },
+    {
+      "key": "productTomatoId",
+      "value": "44444444-4444-4444-8444-000000000006"
+    },
+    {
+      "key": "productCaiNgotId",
+      "value": "44444444-4444-4444-8444-000000000005"
+    },
+    {
+      "key": "orderFO1002Id",
+      "value": "55555555-5555-4555-8555-000000001002"
+    },
+    {
+      "key": "restaurantBId",
+      "value": "22222222-2222-4222-8222-000000000002"
+    },
+    {
+      "key": "categoryRauId",
+      "value": "33333333-3333-4333-8333-000000000001"
+    }
   ],
   "item": [
     {
@@ -52,7 +88,12 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"identifier\": \"nhahang_dalat\",\n  \"password\": \"Fresh@2026\"\n}"
@@ -76,7 +117,12 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"identifier\": \"admin_ncc\",\n  \"password\": \"Admin@2026\"\n}"
@@ -88,7 +134,12 @@
           "name": "POST /auth/register (Đăng ký nhà hàng mới)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"username\": \"nhahang_moi\",\n  \"email\": \"moi@freshorder.vn\",\n  \"password\": \"Fresh@2026\",\n  \"full_name\": \"Phạm Văn An\",\n  \"phone\": \"0909123456\",\n  \"restaurant_name\": \"Nhà hàng Xanh TP.HCM\",\n  \"address\": \"88 Hai Bà Trưng, Quận 1, TP.HCM\",\n  \"tax_code\": \"0316999888\"\n}"
@@ -100,7 +151,12 @@
           "name": "GET /auth/me",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{restToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{restToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/auth/me"
           }
         },
@@ -108,7 +164,12 @@
           "name": "POST /auth/refresh",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"refresh_token\": \"{{restRefreshToken}}\"\n}"
@@ -120,7 +181,12 @@
           "name": "POST /auth/logout",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Authorization", "value": "Bearer {{restToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{restToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/auth/logout"
           }
         }
@@ -182,8 +248,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{restToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{restToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -196,7 +268,12 @@
           "name": "GET /orders (Lịch sử đơn của nhà hàng)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{restToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{restToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/orders"
           }
         },
@@ -204,7 +281,12 @@
           "name": "GET /orders/:id",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{restToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{restToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/orders/{{orderId}}"
           }
         },
@@ -212,7 +294,12 @@
           "name": "POST /orders/:id/reorder (FO-1002 - AT-03)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Authorization", "value": "Bearer {{restToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{restToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/orders/{{orderFO1002Id}}/reorder"
           }
         }
@@ -225,7 +312,12 @@
           "name": "GET /orders/:id/payment (Lấy QR VietQR động)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{restToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{restToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/orders/{{orderId}}/payment"
           }
         },
@@ -234,8 +326,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Apikey {{sepayApiKey}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Apikey {{sepayApiKey}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -249,8 +347,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -268,7 +372,12 @@
           "name": "GET /debts/me (Nhà hàng xem nợ của mình)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{restToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{restToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/debts/me"
           }
         },
@@ -276,7 +385,12 @@
           "name": "GET /admin/debts (Tổng hợp công nợ tất cả nhà hàng)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/admin/debts"
           }
         },
@@ -284,7 +398,12 @@
           "name": "GET /admin/debts/:restaurantId (Chi tiết Nhà hàng B - AT-07)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/admin/debts/{{restaurantBId}}"
           }
         },
@@ -293,8 +412,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -307,7 +432,12 @@
           "name": "GET /admin/debts/export.csv (Xuất CSV đối soát)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/admin/debts/export.csv"
           }
         }
@@ -320,7 +450,12 @@
           "name": "GET /admin/dashboard",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/admin/dashboard"
           }
         },
@@ -328,7 +463,12 @@
           "name": "GET /admin/orders",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/admin/orders?page=1&limit=20"
           }
         },
@@ -337,8 +477,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -352,8 +498,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -366,7 +518,12 @@
           "name": "GET /admin/products",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/admin/products"
           }
         },
@@ -375,8 +532,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -390,8 +553,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -405,8 +574,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -419,7 +594,12 @@
           "name": "GET /admin/inventory/logs (Nhật ký tồn kho)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/admin/inventory/logs"
           }
         }
