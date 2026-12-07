@@ -283,7 +283,7 @@ export function LandingPage() {
             <h2 className="mt-4 text-base font-semibold text-ink">Tồn kho thực tức thời</h2>
             <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
               Hiển thị chính xác số kg còn trong kho FreshOrder Depot, khóa tồn tự động theo giao
-              dịch ACID — không bao giờ bán vượt tồn.
+              dịch ACID - không bao giờ bán vượt tồn.
             </p>
           </article>
 

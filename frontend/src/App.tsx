@@ -6,6 +6,7 @@ import { ProtectedRoute } from './components/layout/ProtectedRoute';
 import { ToastContainer } from './components/ui/ToastContainer';
 import { queryClient } from './lib/query-client';
 
+// B2B Portal screens (1–8)
 const LandingPage = lazy(() =>
   import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })),
 );
@@ -26,8 +27,22 @@ const VietQrPaymentPage = lazy(() =>
 const OrdersHistoryPage = lazy(() =>
   import('./pages/OrdersHistoryPage').then((m) => ({ default: m.OrdersHistoryPage })),
 );
-const AdminPlaceholderPage = lazy(() =>
-  import('./pages/AdminPlaceholderPage').then((m) => ({ default: m.AdminPlaceholderPage })),
+
+// Supplier Admin Panel screens (9–12, code-split so Recharts never impacts B2B Portal bundle)
+const AdminLayout = lazy(() =>
+  import('./components/layout/AdminLayout').then((m) => ({ default: m.AdminLayout })),
+);
+const AdminDashboardPage = lazy(() =>
+  import('./pages/admin/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage })),
+);
+const AdminOrdersPage = lazy(() =>
+  import('./pages/admin/AdminOrdersPage').then((m) => ({ default: m.AdminOrdersPage })),
+);
+const AdminProductsPage = lazy(() =>
+  import('./pages/admin/AdminProductsPage').then((m) => ({ default: m.AdminProductsPage })),
+);
+const AdminDebtsPage = lazy(() =>
+  import('./pages/admin/AdminDebtsPage').then((m) => ({ default: m.AdminDebtsPage })),
 );
 
 function PageLoader() {
@@ -80,15 +95,21 @@ export function App() {
               }
             />
 
-            {/* Supplier Admin guarded routes (AT-01: restaurant receives 403 Forbidden) */}
+            {/* Supplier Admin Panel routes (AT-01: restaurant receives 403 Forbidden) */}
             <Route
-              path="/admin/*"
+              path="/admin"
               element={
                 <ProtectedRoute allowedRoles={['supplier_admin']}>
-                  <AdminPlaceholderPage />
+                  <AdminLayout />
                 </ProtectedRoute>
               }
-            />
+            >
+              <Route index element={<AdminDashboardPage />} />
+              <Route path="orders" element={<AdminOrdersPage />} />
+              <Route path="products" element={<AdminProductsPage />} />
+              <Route path="debts" element={<AdminDebtsPage />} />
+              <Route path="*" element={<Navigate to="/admin" replace />} />
+            </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

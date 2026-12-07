@@ -34,7 +34,7 @@ export function MainLayout({ children, hideHeader = false }: MainLayoutProps) {
       <footer className="mt-16 border-t border-line/80 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-ink-secondary sm:flex-row sm:px-6">
           <p>
-            <strong className="font-semibold text-ink">FreshOrder Depot TP.HCM</strong> — Thực phẩm
+            <strong className="font-semibold text-ink">FreshOrder Depot TP.HCM</strong> - Thực phẩm
             sạch VietGAP / GlobalGAP / HACCP cho Nhà hàng &amp; Bếp ăn B2B.
           </p>
           <p>Đặt hàng 24/7 · Giao sáng sớm 04:00-09:00 · Nhóm 02 - QLDA CNTT</p>
