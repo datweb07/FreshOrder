@@ -110,13 +110,6 @@ export function AuthPage() {
     }
   };
 
-  const fillDemo = (identifier: string, password: string) => {
-    setTab('login');
-    setServerError(null);
-    loginForm.setValue('identifier', identifier);
-    loginForm.setValue('password', password);
-  };
-
   const inputClass =
     'mt-1.5 block w-full min-h-[44px] rounded-xl border border-line bg-white px-3.5 text-sm text-ink placeholder:text-ink-secondary/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20';
 
@@ -196,7 +189,7 @@ export function AuthPage() {
                   id="login-identifier"
                   type="text"
                   autoComplete="username"
-                  placeholder="nhahang_dalat hoặc dalat@freshorder.vn"
+                  placeholder="Nhập tên đăng nhập hoặc email"
                   className={inputClass}
                   {...loginForm.register('identifier')}
                 />
@@ -238,36 +231,6 @@ export function AuthPage() {
                 )}
                 Đăng nhập
               </button>
-
-              {/* Demo Quick-fill Helper */}
-              <div className="mt-5 rounded-2xl border border-line/80 bg-gray-50/70 p-3.5">
-                <p className="text-xs font-medium text-ink-secondary">
-                  Điền nhanh tài khoản demo (UAT):
-                </p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => fillDemo('nhahang_dalat', 'Fresh@2026')}
-                    className="rounded-full border border-emerald-300 bg-white px-3 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-50"
-                  >
-                    Nhà hàng A (nhahang_dalat)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => fillDemo('nhahang_b', 'Fresh@2026')}
-                    className="rounded-full border border-orange-300 bg-white px-3 py-1 text-xs font-medium text-orange-800 hover:bg-orange-50"
-                  >
-                    Nhà hàng B (công nợ 7 ngày)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => fillDemo('admin_ncc', 'Admin@2026')}
-                    className="rounded-full border border-blue-300 bg-white px-3 py-1 text-xs font-medium text-primary hover:bg-blue-50"
-                  >
-                    Admin NCC (admin_ncc)
-                  </button>
-                </div>
-              </div>
             </form>
           ) : (
             <form onSubmit={registerForm.handleSubmit(onRegisterSubmit)} className="mt-6 space-y-3.5">
@@ -279,7 +242,7 @@ export function AuthPage() {
                   <input
                     id="reg-username"
                     type="text"
-                    placeholder="nhahang_xanh"
+                    placeholder="Nhập tên đăng nhập"
                     className={inputClass}
                     {...registerForm.register('username')}
                   />
@@ -297,7 +260,7 @@ export function AuthPage() {
                   <input
                     id="reg-phone"
                     type="tel"
-                    placeholder="0909123456"
+                    placeholder="Nhập số điện thoại"
                     className={inputClass}
                     {...registerForm.register('phone')}
                   />
@@ -316,7 +279,7 @@ export function AuthPage() {
                 <input
                   id="reg-email"
                   type="email"
-                  placeholder="bep@nhahang.vn"
+                  placeholder="Nhập email liên hệ"
                   className={inputClass}
                   {...registerForm.register('email')}
                 />
@@ -352,7 +315,7 @@ export function AuthPage() {
                 <input
                   id="reg-fullname"
                   type="text"
-                  placeholder="Nguyễn Văn An"
+                  placeholder="Nhập họ và tên"
                   className={inputClass}
                   {...registerForm.register('full_name')}
                 />
@@ -370,7 +333,7 @@ export function AuthPage() {
                 <input
                   id="reg-restaurant"
                   type="text"
-                  placeholder="Nhà hàng Phố Xanh Quận 1"
+                  placeholder="Nhập tên nhà hàng hoặc bếp ăn"
                   className={inputClass}
                   {...registerForm.register('restaurant_name')}
                 />
@@ -388,7 +351,7 @@ export function AuthPage() {
                 <input
                   id="reg-address"
                   type="text"
-                  placeholder="123 Hai Bà Trưng, Quận 1, TP.HCM"
+                  placeholder="Nhập địa chỉ giao hàng chi tiết"
                   className={inputClass}
                   {...registerForm.register('address')}
                 />
@@ -406,7 +369,7 @@ export function AuthPage() {
                 <input
                   id="reg-tax"
                   type="text"
-                  placeholder="0316xxxxxx"
+                  placeholder="Nhập mã số thuế"
                   className={inputClass}
                   {...registerForm.register('tax_code')}
                 />

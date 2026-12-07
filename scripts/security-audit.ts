@@ -169,6 +169,11 @@ async function main() {
     });
 
     // 8. Client price-tampering resistance on POST /orders (cannot inject unit_price=1)
+    const prodCheck = (await fetch(`${baseUrl}/products/${PRODUCT_CAINGOT_ID}`).then((r) =>
+      r.json(),
+    )) as { data: { price: number } };
+    const actualDbPrice = prodCheck.data.price;
+
     const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000 + 7 * 60 * 60 * 1000)
       .toISOString()
       .slice(0, 10);
@@ -189,7 +194,7 @@ async function main() {
     const tamperBody = (await tamperRes.json()) as {
       data?: { id: string; total_amount: number };
     };
-    const realPriceUsed = tamperRes.status === 201 && tamperBody.data?.total_amount === 25_000;
+    const realPriceUsed = tamperRes.status === 201 && tamperBody.data?.total_amount === actualDbPrice;
     if (tamperBody.data?.id) {
       // Cancel & remove temporary tampered order
       const loginAdmin = await fetch(`${baseUrl}/auth/login`, {

@@ -42,7 +42,7 @@ export function ToastContainer() {
     } catch {
       push({
         variant: 'warning',
-        title: 'Máy chủ đang khởi động lại (Render Free Tier)',
+        title: 'Máy chủ đang khởi động lại',
         description: 'Vui lòng chờ thêm 15-30 giây rồi thử lại.',
       });
     }

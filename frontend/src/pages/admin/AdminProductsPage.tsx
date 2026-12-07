@@ -47,7 +47,7 @@ const EMPTY_FORM: AdminProductPayload = {
   image_url: '',
   unit: 'kg',
   weight_kg_per_unit: 1,
-  price: 25_000,
+  price: 1_000,
   stock_qty: 0,
   low_stock_threshold: 10,
   min_order_qty: 0.5,
@@ -689,8 +689,8 @@ export function AdminProductsPage() {
                   onChange={(e) => setStockReason(e.target.value as 'restock' | 'adjust')}
                   className={inputClass}
                 >
-                  <option value="restock">Nhập hàng mới vào kho (Restock)</option>
-                  <option value="adjust">Điều chỉnh kiểm kê / hao hụt (Adjust)</option>
+                  <option value="restock">Nhập hàng mới vào kho</option>
+                  <option value="adjust">Điều chỉnh kiểm kê / hao hụt</option>
                 </select>
               </div>
 

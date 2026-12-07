@@ -511,7 +511,7 @@ export function CheckoutPage() {
                 )}
               </button>
               <p className="mt-2.5 text-center text-xs text-ink-secondary">
-                Tồn kho sẽ được giữ ngay khi xác nhận theo giao dịch ACID.
+                Tồn kho sẽ được giữ ngay khi xác nhận đặt hàng.
               </p>
             </div>
           </aside>
