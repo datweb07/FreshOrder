@@ -10,7 +10,7 @@ Tài liệu này hướng dẫn từng bước tạo cơ sở dữ liệu Postgr
 2. Điền thông tin:
    - **Name:** `freshorder-prod` (hoặc `freshorder-dev`)
    - **Database Password:** tạo mật khẩu mạnh (lưu lại an toàn, không chứa ký tự chưa URL-encode nếu copy trực tiếp vào URI, hoặc URL-encode các ký tự đặc biệt như `@` → `%40`, `#` → `%23`).
-   - **Region:** chọn **Southeast Asia (Singapore) — `ap-southeast-1`** để độ trễ về TP.HCM thấp nhất (< 40 ms, đáp ứng NFR-01).
+   - **Region:** chọn **Southeast Asia (Singapore) - `ap-southeast-1`** để độ trễ về TP.HCM thấp nhất (< 40 ms, đáp ứng NFR-01).
 3. Chờ 1–2 phút đến khi trạng thái project chuyển sang **Active**.
 
 ---
@@ -36,7 +36,7 @@ Hệ thống FreshOrder dùng mẫu `withUserTx(user, fn)`:
 3. Thực thi truy vấn nghiệp vụ và `COMMIT` (hoặc `ROLLBACK` nếu lỗi).
 
 - **Với Transaction Pooler (port `6543`):** Supavisor giữ nguyên một kết nối Postgres thực trong suốt vòng đời một transaction `BEGIN ... COMMIT`, nên `set_config(..., true)` **hoạt động đúng** và không bao giờ rò rỉ context sang request khác. Lưu ý duy nhất: **không sử dụng named prepared statements** (`{ name: '...' }` trong `pg`), chỉ dùng câu truy vấn tham số hóa chuẩn `client.query(sql, params)`.
-- **Phương án dự phòng nếu gặp giới hạn Transaction Pooler:** Đổi sang **Session Pooler (port `5432`)** cùng host pooler với `pg.Pool({ max: 10 })` — vẫn hỗ trợ IPv4, vẫn dùng chung mẫu `BEGIN ... set_config(..., true) ... COMMIT` mà **không cần tắt RLS**.
+- **Phương án dự phòng nếu gặp giới hạn Transaction Pooler:** Đổi sang **Session Pooler (port `5432`)** cùng host pooler với `pg.Pool({ max: 10 })` - vẫn hỗ trợ IPv4, vẫn dùng chung mẫu `BEGIN ... set_config(..., true) ... COMMIT` mà **không cần tắt RLS**.
 
 ---
 
@@ -98,7 +98,7 @@ DATABASE_APP_URL=postgresql://app_backend.<project-ref>:<APP_BACKEND_PASSWORD>@a
 # (Tùy chọn) Nếu muốn tự tạo hash mới cho mật khẩu demo:
 npm run db:hash-passwords
 
-# Nạp dữ liệu mẫu (idempotent — chạy lại nhiều lần không tạo bản ghi trùng)
+# Nạp dữ liệu mẫu (idempotent - chạy lại nhiều lần không tạo bản ghi trùng)
 npm run db:seed
 ```
 
