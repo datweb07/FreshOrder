@@ -1,6 +1,6 @@
 # Thiết kế Cơ sở Dữ liệu FreshOrder (8 Bảng Chuẩn 3NF)
 
-Tài liệu này mô tả mô hình thực thể kết hợp (ERD) và từ điển dữ liệu chi tiết cho 8 bảng lõi cùng view công nợ `v_debt_summary` của hệ thống **FreshOrder** (Nhóm 02 – QLDA CNTT), triển khai trên **PostgreSQL 15+ (Supabase)**.
+Tài liệu này mô tả mô hình thực thể kết hợp (ERD) và từ điển dữ liệu chi tiết cho 8 bảng lõi cùng view công nợ `v_debt_summary` của hệ thống **FreshOrder** (Nhóm 02 - QLDA CNTT), triển khai trên **PostgreSQL 15+ (Supabase)**.
 
 > **Lưu ý đối chiếu báo cáo:** Hãy đối chiếu tên 8 bảng bên dưới với hình ERD trong báo cáo của nhóm trước khi bắt đầu Giai đoạn 2 (Backend API).
 

@@ -11,7 +11,7 @@ Tài liệu này hướng dẫn từng bước tạo cơ sở dữ liệu Postgr
    - **Name:** `freshorder-prod` (hoặc `freshorder-dev`)
    - **Database Password:** tạo mật khẩu mạnh (lưu lại an toàn, không chứa ký tự chưa URL-encode nếu copy trực tiếp vào URI, hoặc URL-encode các ký tự đặc biệt như `@` → `%40`, `#` → `%23`).
    - **Region:** chọn **Southeast Asia (Singapore) - `ap-southeast-1`** để độ trễ về TP.HCM thấp nhất (< 40 ms, đáp ứng NFR-01).
-3. Chờ 1–2 phút đến khi trạng thái project chuyển sang **Active**.
+3. Chờ 1-2 phút đến khi trạng thái project chuyển sang **Active**.
 
 ---
 

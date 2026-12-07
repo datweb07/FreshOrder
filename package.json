@@ -2,7 +2,7 @@
   "name": "freshorder-monorepo",
   "version": "0.1.0",
   "private": true,
-  "description": "FreshOrder B2B Fresh Produce Ordering Platform (Nhóm 02 – QLDA CNTT)",
+  "description": "FreshOrder B2B Fresh Produce Ordering Platform (Nhóm 02 - QLDA CNTT)",
   "scripts": {
     "db:migrate": "npm --prefix database run migrate",
     "db:seed": "npm --prefix database run seed",

@@ -1,4 +1,4 @@
-# AGENTS.md - FreshOrder Project Guidelines (Nhóm 02 – QLDA CNTT)
+# AGENTS.md - FreshOrder Project Guidelines (Nhóm 02 - QLDA CNTT)
 
 ## Overview
 FreshOrder is a B2B fresh-produce ordering platform connecting a VietGAP/GlobalGAP supplier depot (FreshOrder Depot, TP.HCM) with restaurants/kitchens.

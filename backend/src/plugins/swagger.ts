@@ -9,7 +9,7 @@ export async function registerSwaggerPlugin(app: FastifyInstance): Promise<void>
       info: {
         title: 'FreshOrder B2B API',
         description:
-          'REST API nền tảng đặt hàng thực phẩm sạch B2B FreshOrder (Nhóm 02 – QLDA CNTT). Hỗ trợ JWT + PostgreSQL RLS, trừ/hoàn kho ACID (FR-09), VietQR/SePay Webhook (FR-06) và đối soát công nợ 7 ngày (FR-10).',
+          'REST API nền tảng đặt hàng thực phẩm sạch B2B FreshOrder (Nhóm 02 - QLDA CNTT). Hỗ trợ JWT + PostgreSQL RLS, trừ/hoàn kho ACID (FR-09), VietQR/SePay Webhook (FR-06) và đối soát công nợ 7 ngày (FR-10).',
         version: '1.0.0',
       },
       tags: [

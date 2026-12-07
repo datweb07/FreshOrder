@@ -217,7 +217,7 @@ VALUES
     '33333333-3333-4333-8333-000000000005',
     'Ức gà phi lê tươi',
     'THT-001',
-    'Ức gà không da rút xương mát 0–4°C, đóng gói hút chân không đạt chuẩn HACCP.',
+    'Ức gà không da rút xương mát 0-4°C, đóng gói hút chân không đạt chuẩn HACCP.',
     'https://placehold.co/600x450/FFEBEE/C62828?text=Uc+Ga+Phi+Le',
     'kg', 1.000, 85000, 65.00, 10.00, 0.50, 'HACCP', 'Biên Hòa, Đồng Nai', TRUE
   ),
