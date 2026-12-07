@@ -87,7 +87,7 @@ VALUES
 ON CONFLICT (id) DO NOTHING;
 
 -- ----------------------------------------------------------------------------
--- 4. Products (15 sản phẩm VietGAP / GlobalGAP / HACCP — mục 6, AT-02, AT-06)
+-- 4. Products (15 sản phẩm VietGAP / GlobalGAP / HACCP - mục 6, AT-02, AT-06)
 -- ----------------------------------------------------------------------------
 INSERT INTO products (
   id, category_id, name, sku, description, image_url,
@@ -242,7 +242,7 @@ INSERT INTO orders (
   note, created_at, confirmed_at, delivered_at
 )
 VALUES
-  -- FO-1001: Nhà hàng B — đơn công nợ đã giao cách đây 10 ngày (QUÁ HẠN chu kỳ 7 ngày)
+  -- FO-1001: Nhà hàng B - đơn công nợ đã giao cách đây 10 ngày (QUÁ HẠN chu kỳ 7 ngày)
   (
     '55555555-5555-4555-8555-000000001001',
     'FO-1001',
@@ -259,7 +259,7 @@ VALUES
     NOW() - INTERVAL '10 days 20 hours',
     NOW() - INTERVAL '10 days'
   ),
-  -- FO-1002: Nhà hàng A — đơn cũ 5 món, tổng 45 kg (AT-03 Re-order demo!)
+  -- FO-1002: Nhà hàng A - đơn cũ 5 món, tổng 45 kg (AT-03 Re-order demo!)
   -- Lưu ý: giá snapshot cũ thấp hơn giá hiện hành để kiểm chứng Re-order nạp giá mới nhất.
   (
     '55555555-5555-4555-8555-000000001002',
@@ -272,12 +272,12 @@ VALUES
     45.000,
     'vietqr',
     'paid',
-    'Đơn định kỳ bếp chính — vui lòng gọi bảo vệ mở cổng lúc 5h15.',
+    'Đơn định kỳ bếp chính - vui lòng gọi bảo vệ mở cổng lúc 5h15.',
     NOW() - INTERVAL '4 days',
     NOW() - INTERVAL '3 days 21 hours',
     NOW() - INTERVAL '3 days'
   ),
-  -- FO-1003: Nhà hàng B — đơn công nợ đã giao cách đây 4 ngày (trong chu kỳ tuần hiện tại)
+  -- FO-1003: Nhà hàng B - đơn công nợ đã giao cách đây 4 ngày (trong chu kỳ tuần hiện tại)
   (
     '55555555-5555-4555-8555-000000001003',
     'FO-1003',
@@ -294,7 +294,7 @@ VALUES
     NOW() - INTERVAL '4 days 20 hours',
     NOW() - INTERVAL '4 days'
   ),
-  -- FO-1004: Nhà hàng B — đơn công nợ đã giao cách đây 2 ngày (trong chu kỳ tuần hiện tại)
+  -- FO-1004: Nhà hàng B - đơn công nợ đã giao cách đây 2 ngày (trong chu kỳ tuần hiện tại)
   (
     '55555555-5555-4555-8555-000000001004',
     'FO-1004',
@@ -323,7 +323,7 @@ VALUES
   ('66666666-6666-4666-8666-000000000102', '55555555-5555-4555-8555-000000001001', '44444444-4444-4444-8444-000000000009',  2.00, 320000, 10.000, 640000),
   ('66666666-6666-4666-8666-000000000103', '55555555-5555-4555-8555-000000001001', '44444444-4444-4444-8444-000000000004', 10.00, 14000,   0.400, 140000),
 
-  -- FO-1002 (5 món, tổng 45 kg, 1.430.000đ — AT-03 Re-order demo!)
+  -- FO-1002 (5 món, tổng 45 kg, 1.430.000đ - AT-03 Re-order demo!)
   ('66666666-6666-4666-8666-000000000201', '55555555-5555-4555-8555-000000001002', '44444444-4444-4444-8444-000000000001', 10.00, 22000,   1.000, 220000),
   ('66666666-6666-4666-8666-000000000202', '55555555-5555-4555-8555-000000001002', '44444444-4444-4444-8444-000000000005', 10.00, 24000,   1.000, 240000),
   ('66666666-6666-4666-8666-000000000203', '55555555-5555-4555-8555-000000001002', '44444444-4444-4444-8444-000000000008', 10.00, 25000,   1.000, 250000),

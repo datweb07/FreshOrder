@@ -154,7 +154,7 @@ erDiagram
 
 ## 3. Từ điển dữ liệu chi tiết
 
-### 3.1. Bảng `users` (Tài khoản hệ thống — FR-01, NFR-02)
+### 3.1. Bảng `users` (Tài khoản hệ thống - FR-01, NFR-02)
 
 | Cột | Kiểu dữ liệu | Ràng buộc | Mô tả |
 |---|---|---|---|
@@ -170,7 +170,7 @@ erDiagram
 | `created_at` | `TIMESTAMPTZ` | NOT NULL, DEFAULT `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | NOT NULL, DEFAULT `NOW()` | Tự động cập nhật qua trigger |
 
-### 3.2. Bảng `restaurants` (Hồ sơ nhà hàng — FR-01, FR-06, FR-10)
+### 3.2. Bảng `restaurants` (Hồ sơ nhà hàng - FR-01, FR-06, FR-10)
 
 | Cột | Kiểu dữ liệu | Ràng buộc | Mô tả |
 |---|---|---|---|
@@ -185,7 +185,7 @@ erDiagram
 | `created_at` | `TIMESTAMPTZ` | NOT NULL, DEFAULT `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | NOT NULL, DEFAULT `NOW()` | Tự động cập nhật qua trigger |
 
-### 3.3. Bảng `categories` (Nhóm hàng — FR-02)
+### 3.3. Bảng `categories` (Nhóm hàng - FR-02)
 
 | Cột | Kiểu dữ liệu | Ràng buộc | Mô tả |
 |---|---|---|---|
@@ -197,7 +197,7 @@ erDiagram
 | `created_at` | `TIMESTAMPTZ` | NOT NULL, DEFAULT `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | NOT NULL, DEFAULT `NOW()` | Tự động cập nhật qua trigger |
 
-### 3.4. Bảng `products` (Sản phẩm & tồn kho — FR-02, FR-03, FR-07, FR-09)
+### 3.4. Bảng `products` (Sản phẩm & tồn kho - FR-02, FR-03, FR-07, FR-09)
 
 | Cột | Kiểu dữ liệu | Ràng buộc | Mô tả |
 |---|---|---|---|
@@ -220,7 +220,7 @@ erDiagram
 | `created_at` | `TIMESTAMPTZ` | NOT NULL, DEFAULT `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | NOT NULL, DEFAULT `NOW()` | Tự động cập nhật qua trigger |
 
-### 3.5. Bảng `orders` (Đơn hàng — FR-05, FR-06, FR-08, FR-09)
+### 3.5. Bảng `orders` (Đơn hàng - FR-05, FR-06, FR-08, FR-09)
 
 | Cột | Kiểu dữ liệu | Ràng buộc | Mô tả |
 |---|---|---|---|
@@ -243,7 +243,7 @@ erDiagram
 | `cancelled_at` | `TIMESTAMPTZ` | NULL | Thời điểm hủy đơn |
 | `updated_at` | `TIMESTAMPTZ` | NOT NULL, DEFAULT `NOW()` | Tự động cập nhật qua trigger |
 
-### 3.6. Bảng `order_items` (Chi tiết đơn hàng — FR-03, FR-04)
+### 3.6. Bảng `order_items` (Chi tiết đơn hàng - FR-03, FR-04)
 
 | Cột | Kiểu dữ liệu | Ràng buộc | Mô tả |
 |---|---|---|---|
@@ -256,7 +256,7 @@ erDiagram
 | `line_total` | `NUMERIC(14,0)` | NOT NULL, `CHECK >= 0` | Thành tiền dòng hàng (`ROUND(quantity * unit_price)`) |
 | `created_at` | `TIMESTAMPTZ` | NOT NULL, DEFAULT `NOW()` | Thời điểm tạo |
 
-### 3.7. Bảng `payments` (Giao dịch thanh toán — FR-06, FR-10)
+### 3.7. Bảng `payments` (Giao dịch thanh toán - FR-06, FR-10)
 
 | Cột | Kiểu dữ liệu | Ràng buộc | Mô tả |
 |---|---|---|---|
@@ -272,7 +272,7 @@ erDiagram
 | `created_at` | `TIMESTAMPTZ` | NOT NULL, DEFAULT `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | NOT NULL, DEFAULT `NOW()` | Tự động cập nhật qua trigger |
 
-### 3.8. Bảng `inventory_logs` (Nhật ký tồn kho — FR-07, FR-09)
+### 3.8. Bảng `inventory_logs` (Nhật ký tồn kho - FR-07, FR-09)
 
 | Cột | Kiểu dữ liệu | Ràng buộc | Mô tả |
 |---|---|---|---|
@@ -314,10 +314,10 @@ View sử dụng `WITH (security_invoker = true)` để luôn áp dụng chính 
 |---|---|---|---|---|
 | `users` | Không thấy | SELECT/UPDATE chính mình (trigger chặn đổi `role`/`is_active`) | Toàn quyền | `system_auth`: SELECT, INSERT (`role='restaurant'`), UPDATE refresh token |
 | `restaurants` | Không thấy | SELECT/UPDATE chính mình (trigger chặn đổi `credit_limit`) | Toàn quyền | `system_auth`: INSERT khi đăng ký |
-| `categories` | SELECT | SELECT | Toàn quyền | — |
-| `products` | SELECT (`is_active = TRUE`) | SELECT active + SP trong đơn cũ; UPDATE chỉ được trừ `stock_qty` khi đặt đơn (trigger chặn đổi giá/thông tin) | Toàn quyền | — |
+| `categories` | SELECT | SELECT | Toàn quyền | - |
+| `products` | SELECT (`is_active = TRUE`) | SELECT active + SP trong đơn cũ; UPDATE chỉ được trừ `stock_qty` khi đặt đơn (trigger chặn đổi giá/thông tin) | Toàn quyền | - |
 | `orders` | Không thấy | SELECT đơn của mình; INSERT đơn `pending`/`unpaid` của mình | Toàn quyền | `system_webhook`: SELECT & UPDATE `payment_status` |
-| `order_items` | Không thấy | SELECT dòng hàng thuộc đơn của mình; INSERT vào đơn `pending` của mình | Toàn quyền | — |
+| `order_items` | Không thấy | SELECT dòng hàng thuộc đơn của mình; INSERT vào đơn `pending` của mình | Toàn quyền | - |
 | `payments` | Không thấy | SELECT giao dịch thuộc đơn của mình | Toàn quyền | `system_webhook`: SELECT, INSERT, UPDATE |
-| `inventory_logs` | Không thấy | SELECT log gắn với đơn của mình; INSERT log `reason='order'` khi đặt đơn | Toàn quyền | — |
-| `v_debt_summary` | Không thấy | Chỉ thấy 1 dòng công nợ của chính mình (`security_invoker = true`) | Thấy tất cả nhà hàng | — |
+| `inventory_logs` | Không thấy | SELECT log gắn với đơn của mình; INSERT log `reason='order'` khi đặt đơn | Toàn quyền | - |
+| `v_debt_summary` | Không thấy | Chỉ thấy 1 dòng công nợ của chính mình (`security_invoker = true`) | Thấy tất cả nhà hàng | - |

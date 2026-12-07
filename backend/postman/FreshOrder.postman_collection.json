@@ -1,0 +1,429 @@
+{
+  "info": {
+    "name": "FreshOrder B2B API (Nhóm 02 – QLDA CNTT)",
+    "_postman_id": "7e91dd7a-freshorder-api-v1",
+    "description": "Bộ sưu tập kiểm thử đầy đủ REST API FreshOrder (Giai đoạn 2): Health, Auth (FR-01), Catalog (FR-02), Orders & Re-order (FR-03..FR-05, FR-09), VietQR & SePay Webhook (FR-06), Debt (FR-10), Admin NCC (FR-07..FR-09).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "restToken", "value": "" },
+    { "key": "restRefreshToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "sepayApiKey", "value": "change_me_sepay_webhook_api_key" },
+    { "key": "orderId", "value": "" },
+    { "key": "orderCodeNoDash", "value": "FO1005" },
+    { "key": "productTomatoId", "value": "44444444-4444-4444-8444-000000000006" },
+    { "key": "productCaiNgotId", "value": "44444444-4444-4444-8444-000000000005" },
+    { "key": "orderFO1002Id", "value": "55555555-5555-4555-8555-000000001002" },
+    { "key": "restaurantBId", "value": "22222222-2222-4222-8222-000000000002" },
+    { "key": "categoryRauId", "value": "33333333-3333-4333-8333-000000000001" }
+  ],
+  "item": [
+    {
+      "name": "0. Health (NFR-03)",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Auth (FR-01, AT-01)",
+      "item": [
+        {
+          "name": "POST /auth/login (Nhà hàng A - nhahang_dalat)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.access_token) pm.collectionVariables.set('restToken', res.access_token);",
+                  "if (res.refresh_token) pm.collectionVariables.set('restRefreshToken', res.refresh_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"nhahang_dalat\",\n  \"password\": \"Fresh@2026\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "POST /auth/login (Admin NCC - admin_ncc)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.access_token) pm.collectionVariables.set('adminToken', res.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"admin_ncc\",\n  \"password\": \"Admin@2026\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "POST /auth/register (Đăng ký nhà hàng mới)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"nhahang_moi\",\n  \"email\": \"moi@freshorder.vn\",\n  \"password\": \"Fresh@2026\",\n  \"full_name\": \"Phạm Văn An\",\n  \"phone\": \"0909123456\",\n  \"restaurant_name\": \"Nhà hàng Xanh TP.HCM\",\n  \"address\": \"88 Hai Bà Trưng, Quận 1, TP.HCM\",\n  \"tax_code\": \"0316999888\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "GET /auth/me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{restToken}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "POST /auth/refresh",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"{{restRefreshToken}}\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/refresh"
+          }
+        },
+        {
+          "name": "POST /auth/logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{restToken}}" }],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Catalog (FR-02)",
+      "item": [
+        {
+          "name": "GET /categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/categories"
+          }
+        },
+        {
+          "name": "GET /products?q=cải&category=rau-an-la",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products?q=cải&category=rau-an-la&page=1&limit=20"
+          }
+        },
+        {
+          "name": "GET /products/:id (Cà chua Beef - AT-06)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/{{productTomatoId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Orders & Re-order (FR-03..FR-05, FR-09, AT-02..AT-04, AT-06)",
+      "item": [
+        {
+          "name": "GET /orders/settings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/orders/settings"
+          }
+        },
+        {
+          "name": "POST /orders (VietQR tổng 1.250.000đ - AT-04)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data.id) {",
+                  "  pm.collectionVariables.set('orderId', res.data.id);",
+                  "  pm.collectionVariables.set('orderCodeNoDash', res.data.order_code.replace('-', ''));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{restToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"delivery_date\": \"2026-12-20\",\n  \"delivery_slot\": \"05:00-06:00\",\n  \"payment_method\": \"vietqr\",\n  \"note\": \"Đơn kiểm thử AT-04 (50 kg Cải ngọt x 25.000đ = 1.250.000đ)\",\n  \"items\": [\n    { \"product_id\": \"{{productCaiNgotId}}\", \"quantity\": 50 }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/orders"
+          }
+        },
+        {
+          "name": "GET /orders (Lịch sử đơn của nhà hàng)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{restToken}}" }],
+            "url": "{{baseUrl}}/orders"
+          }
+        },
+        {
+          "name": "GET /orders/:id",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{restToken}}" }],
+            "url": "{{baseUrl}}/orders/{{orderId}}"
+          }
+        },
+        {
+          "name": "POST /orders/:id/reorder (FO-1002 - AT-03)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{restToken}}" }],
+            "url": "{{baseUrl}}/orders/{{orderFO1002Id}}/reorder"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Payments & SePay Webhook (FR-06, AT-04)",
+      "item": [
+        {
+          "name": "GET /orders/:id/payment (Lấy QR VietQR động)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{restToken}}" }],
+            "url": "{{baseUrl}}/orders/{{orderId}}/payment"
+          }
+        },
+        {
+          "name": "POST /webhooks/sepay (Giả lập SePay xác nhận tiền vào)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Apikey {{sepayApiKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 99001005,\n  \"gateway\": \"MBBank\",\n  \"transactionDate\": \"2026-12-07 05:10:00\",\n  \"accountNumber\": \"0123456789\",\n  \"code\": \"{{orderCodeNoDash}}\",\n  \"content\": \"CHUYEN KHOAN {{orderCodeNoDash}}\",\n  \"transferType\": \"in\",\n  \"transferAmount\": 1250000\n}"
+            },
+            "url": "{{baseUrl}}/webhooks/sepay"
+          }
+        },
+        {
+          "name": "POST /admin/orders/:id/mark-paid (Thu COD/xác nhận thủ công)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"method\": \"cod\",\n  \"note\": \"Tài xế đã thu đủ tiền mặt khi giao hàng\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/orders/{{orderId}}/mark-paid"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Debt Reconciliation (FR-10, AT-07)",
+      "item": [
+        {
+          "name": "GET /debts/me (Nhà hàng xem nợ của mình)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{restToken}}" }],
+            "url": "{{baseUrl}}/debts/me"
+          }
+        },
+        {
+          "name": "GET /admin/debts (Tổng hợp công nợ tất cả nhà hàng)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/debts"
+          }
+        },
+        {
+          "name": "GET /admin/debts/:restaurantId (Chi tiết Nhà hàng B - AT-07)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/debts/{{restaurantBId}}"
+          }
+        },
+        {
+          "name": "POST /admin/debts/:restaurantId/payments (Ghi nhận thu nợ)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 1300000,\n  \"method\": \"bank_transfer\",\n  \"note\": \"Thanh toán công nợ kỳ trước\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/debts/{{restaurantBId}}/payments"
+          }
+        },
+        {
+          "name": "GET /admin/debts/export.csv (Xuất CSV đối soát)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/debts/export.csv"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Admin NCC (FR-07..FR-09, AT-05)",
+      "item": [
+        {
+          "name": "GET /admin/dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/dashboard"
+          }
+        },
+        {
+          "name": "GET /admin/orders",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/orders?page=1&limit=20"
+          }
+        },
+        {
+          "name": "PATCH /admin/orders/:id/status (Duyệt đơn - AT-05)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/orders/{{orderId}}/status"
+          }
+        },
+        {
+          "name": "POST /admin/orders/:id/cancel (Hủy đơn kèm lý do + hoàn kho)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Khách yêu cầu dời sang ngày mai\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/orders/{{orderId}}/cancel"
+          }
+        },
+        {
+          "name": "GET /admin/products",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/products"
+          }
+        },
+        {
+          "name": "POST /admin/products",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category_id\": \"{{categoryRauId}}\",\n  \"name\": \"Rau muống nước VietGAP\",\n  \"sku\": \"RAU-006\",\n  \"unit\": \"kg\",\n  \"weight_kg_per_unit\": 1,\n  \"price\": 20000,\n  \"stock_qty\": 50,\n  \"low_stock_threshold\": 10,\n  \"min_order_qty\": 0.5,\n  \"certification\": \"VietGAP\",\n  \"origin\": \"Củ Chi, TP.HCM\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/products"
+          }
+        },
+        {
+          "name": "PATCH /admin/products/:id/price (Cập nhật giá sỉ theo ngày)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 26000\n}"
+            },
+            "url": "{{baseUrl}}/admin/products/{{productCaiNgotId}}/price"
+          }
+        },
+        {
+          "name": "POST /admin/products/:id/stock-adjust (Nhập kho/điều chỉnh tồn)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"delta_qty\": 25,\n  \"reason\": \"restock\",\n  \"note\": \"Nhập thêm lô hàng Đà Lạt sáng nay\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/products/{{productTomatoId}}/stock-adjust"
+          }
+        },
+        {
+          "name": "GET /admin/inventory/logs (Nhật ký tồn kho)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/inventory/logs"
+          }
+        }
+      ]
+    }
+  ]
+}

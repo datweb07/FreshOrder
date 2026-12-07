@@ -60,7 +60,7 @@ async function main() {
         console.log(`[migrate] DONE  ${file}`);
       } catch (err) {
         await client.query('ROLLBACK');
-        console.error(`[migrate] FAIL  ${file} — rolled back.`);
+        console.error(`[migrate] FAIL  ${file} - rolled back.`);
         throw err;
       }
     }
