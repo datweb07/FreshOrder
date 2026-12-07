@@ -9,7 +9,7 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'app_backend') THEN
     CREATE ROLE app_backend
       LOGIN
-      PASSWORD 'CHANGE_ME_STRONG_PASSWORD'
+      PASSWORD 'Dat123456789'
       NOSUPERUSER
       NOCREATEDB
       NOCREATEROLE
