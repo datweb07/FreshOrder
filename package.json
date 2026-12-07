@@ -15,6 +15,10 @@
     "typecheck:database": "npm --prefix database run typecheck",
     "typecheck:backend": "npm --prefix backend run typecheck",
     "typecheck:frontend": "npm --prefix frontend run typecheck",
-    "typecheck": "npm run typecheck:database && npm run typecheck:backend && npm run typecheck:frontend"
+    "typecheck": "npm run typecheck:database && npm run typecheck:backend && npm run typecheck:frontend",
+    "uat:smoke": "npm --prefix backend exec -- tsx scripts/uat-smoke.ts",
+    "uat:pilot": "npm --prefix backend exec -- tsx scripts/pilot-simulation.ts",
+    "audit:security": "npm --prefix backend exec -- tsx scripts/security-audit.ts",
+    "test:load": "npm --prefix backend exec -- tsx scripts/load-test.ts"
   }
 }

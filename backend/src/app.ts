@@ -62,7 +62,8 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
         cb(null, true);
         return;
       }
-      cb(new Error('Origin not allowed by CORS'), false);
+      // Cleanly disallow unlisted origins without raising a 500 server error (BUG-006)
+      cb(null, false);
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
