@@ -18,6 +18,6 @@ describe('Vietnamese currency & decimal formatters (UI Spec Section 8)', () => {
 
   it('formats ISO dates as DD/MM/YYYY', () => {
     expect(formatDateVN('2026-12-08')).toBe('08/12/2026');
-    expect(formatDateVN(null)).toBe('—');
+    expect(formatDateVN(null)).toBe('-');
   });
 });

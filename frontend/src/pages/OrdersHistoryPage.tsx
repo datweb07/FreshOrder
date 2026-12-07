@@ -157,11 +157,10 @@ export function OrdersHistoryPage() {
             <button
               type="button"
               onClick={() => setTab('orders')}
-              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-colors ${
-                activeTab === 'orders'
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-colors ${activeTab === 'orders'
                   ? 'bg-white text-primary shadow-sm'
                   : 'text-ink-secondary hover:text-ink'
-              }`}
+                }`}
             >
               <ClipboardList className="h-4 w-4" aria-hidden="true" />
               Đơn hàng
@@ -169,11 +168,10 @@ export function OrdersHistoryPage() {
             <button
               type="button"
               onClick={() => setTab('debt')}
-              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-colors ${
-                activeTab === 'debt'
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-colors ${activeTab === 'debt'
                   ? 'bg-white text-primary shadow-sm'
                   : 'text-ink-secondary hover:text-ink'
-              }`}
+                }`}
             >
               <Wallet className="h-4 w-4" aria-hidden="true" />
               Công nợ 7 ngày
@@ -191,11 +189,10 @@ export function OrdersHistoryPage() {
                   type="button"
                   onClick={() => setStatusFilter(f.value)}
                   aria-pressed={statusFilter === f.value}
-                  className={`min-h-[38px] rounded-full border px-4 text-sm font-medium transition-colors ${
-                    statusFilter === f.value
+                  className={`min-h-[38px] rounded-full border px-4 text-sm font-medium transition-colors ${statusFilter === f.value
                       ? 'border-primary bg-blue-50 text-primary'
                       : 'border-line bg-white text-ink-secondary hover:bg-gray-50 hover:text-ink'
-                  }`}
+                    }`}
                 >
                   {f.label}
                 </button>
@@ -269,7 +266,7 @@ export function OrdersHistoryPage() {
                             </p>
                             <p className="flex items-center justify-end gap-1 text-xs text-ink-secondary">
                               <Truck className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                              {formatKg(order.total_weight_kg)} · {order.item_count ?? '—'} món
+                              {formatKg(order.total_weight_kg)} · {order.item_count ?? '-'} món
                             </p>
                           </div>
                         </div>

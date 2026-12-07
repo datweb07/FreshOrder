@@ -31,7 +31,7 @@ export function formatKg(kg: number): string {
 }
 
 export function formatDateVN(isoDate: string | null | undefined): string {
-  if (!isoDate) return '—';
+  if (!isoDate) return '-';
   const match = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (match) {
     return `${match[3]}/${match[2]}/${match[1]}`;
@@ -46,7 +46,7 @@ export function formatDateVN(isoDate: string | null | undefined): string {
 }
 
 export function formatDateTimeVN(isoString: string | null | undefined): string {
-  if (!isoString) return '—';
+  if (!isoString) return '-';
   const d = new Date(isoString);
   if (Number.isNaN(d.getTime())) return isoString;
   return new Intl.DateTimeFormat('vi-VN', {
