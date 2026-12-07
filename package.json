@@ -1,0 +1,20 @@
+{
+  "name": "freshorder-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FreshOrder B2B Fresh Produce Ordering Platform (Nhóm 02 – QLDA CNTT)",
+  "scripts": {
+    "db:migrate": "npm --prefix database run migrate",
+    "db:seed": "npm --prefix database run seed",
+    "db:hash-passwords": "npm --prefix database run hash-passwords",
+    "db:test:rls": "npm --prefix database run test:rls",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "typecheck:database": "npm --prefix database run typecheck",
+    "typecheck:backend": "npm --prefix backend run typecheck",
+    "typecheck:frontend": "npm --prefix frontend run typecheck",
+    "typecheck": "npm run typecheck:database && npm run typecheck:backend && npm run typecheck:frontend"
+  }
+}
