@@ -1,5 +1,7 @@
-import type { PoolClient } from 'pg';
+import type { Pool, PoolClient } from 'pg';
 import type { ProductListQuery } from './schemas';
+
+type Queryable = Pool | PoolClient;
 
 export interface CategoryDto {
   id: string;
@@ -66,7 +68,7 @@ export function mapProductRow(row: Record<string, unknown>): ProductDto {
   };
 }
 
-export async function listCategories(client: PoolClient): Promise<CategoryDto[]> {
+export async function listCategories(client: Queryable): Promise<CategoryDto[]> {
   const res = await client.query(
     `SELECT
        c.id,
@@ -92,7 +94,7 @@ export async function listCategories(client: PoolClient): Promise<CategoryDto[]>
 }
 
 export async function listActiveProducts(
-  client: PoolClient,
+  client: Queryable,
   query: ProductListQuery,
 ): Promise<{ items: ProductDto[]; total: number }> {
   const conditions: string[] = ['p.is_active = TRUE'];
@@ -129,21 +131,13 @@ export async function listActiveProducts(
 
   const whereClause = conditions.join(' AND ');
   const orderBy = SORT_SQL_MAP[query.sort];
-
-  const countRes = await client.query<{ total: string }>(
-    `SELECT COUNT(*)::TEXT AS total
-     FROM products p
-     JOIN categories c ON c.id = p.category_id
-     WHERE ${whereClause}`,
-    params,
-  );
-  const total = Number(countRes.rows[0]?.total ?? 0);
-
   const offset = (query.page - 1) * query.limit;
   params.push(query.limit, offset);
 
+  // Single-query pagination with COUNT(*) OVER() (NFR-01: eliminates 4 extra WAN round-trips)
   const dataRes = await client.query(
     `SELECT
+       COUNT(*) OVER()::INTEGER AS total_count,
        p.id,
        p.category_id,
        c.name AS category_name,
@@ -171,6 +165,18 @@ export async function listActiveProducts(
     params,
   );
 
+  let total = dataRes.rows[0] ? Number(dataRes.rows[0].total_count) : 0;
+  if (dataRes.rows.length === 0 && query.page > 1) {
+    const countRes = await client.query<{ total: string }>(
+      `SELECT COUNT(*)::TEXT AS total
+       FROM products p
+       JOIN categories c ON c.id = p.category_id
+       WHERE ${whereClause}`,
+      params.slice(0, params.length - 2),
+    );
+    total = Number(countRes.rows[0]?.total ?? 0);
+  }
+
   return {
     items: dataRes.rows.map(mapProductRow),
     total,
@@ -178,7 +184,7 @@ export async function listActiveProducts(
 }
 
 export async function findActiveProductById(
-  client: PoolClient,
+  client: Queryable,
   productId: string,
 ): Promise<ProductDto | null> {
   const res = await client.query(
