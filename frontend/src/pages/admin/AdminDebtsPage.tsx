@@ -515,7 +515,7 @@ export function AdminDebtsPage() {
                   }}
                   className="mt-1 block min-h-[42px] w-full rounded-xl border border-line bg-white px-3 text-sm text-ink focus:border-primary focus:outline-none"
                 >
-                  <option value="">Tự phân bổ FIFO (từ đơn nợ cũ nhất trước)</option>
+                  <option value="">Tự động phân bổ từ đơn nợ cũ nhất trước</option>
                   {unpaidDeliveredOrders.map((o) => (
                     <option key={o.order_id} value={o.order_id}>
                       {o.order_code} - Còn nợ {formatVnd(o.remaining_debt)}
@@ -568,7 +568,7 @@ export function AdminDebtsPage() {
                   type="text"
                   value={payNote}
                   onChange={(e) => setPayNote(e.target.value)}
-                  placeholder="VD: UNC Vietcombank #20261207 - Tất toán công nợ tuần"
+                  placeholder="Nhập mã giao dịch hoặc ghi chú phiếu thu..."
                   className="mt-1 block min-h-[42px] w-full rounded-xl border border-line bg-white px-3 text-sm text-ink focus:border-primary focus:outline-none"
                 />
               </div>

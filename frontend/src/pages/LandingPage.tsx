@@ -282,8 +282,8 @@ export function LandingPage() {
             </div>
             <h2 className="mt-4 text-base font-semibold text-ink">Tồn kho thực tức thời</h2>
             <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-              Hiển thị chính xác số kg còn trong kho FreshOrder Depot, khóa tồn tự động theo giao
-              dịch ACID - không bao giờ bán vượt tồn.
+              Hiển thị chính xác số lượng còn trong kho FreshOrder Depot, giữ tồn tức thời ngay khi
+              xác nhận - không bao giờ giao thiếu hàng.
             </p>
           </article>
 
@@ -303,7 +303,7 @@ export function LandingPage() {
       <footer className="border-t border-line/80 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-ink-secondary sm:flex-row sm:px-6">
           <p>FreshOrder Depot TP.HCM · Thực phẩm sạch VietGAP / GlobalGAP / HACCP</p>
-          <p>Giao hàng sáng sớm 04:00-09:00 · Nhóm 02 - QLDA CNTT</p>
+          <p>Đặt hàng 24/7 · Giao sáng sớm 04:00-09:00</p>
         </div>
       </footer>
     </div>

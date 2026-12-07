@@ -241,7 +241,7 @@ export function AdminOrdersPage() {
                 type="search"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Tìm mã đơn (FO-1005), tên nhà hàng, SĐT..."
+                placeholder="Tìm mã đơn, tên nhà hàng, SĐT..."
                 className="mx-2 flex-1 bg-transparent text-sm text-ink focus:outline-none"
               />
             </div>
@@ -520,8 +520,8 @@ export function AdminOrdersPage() {
                           Nhập lý do hủy / từ chối đơn (bắt buộc) *
                         </label>
                         <p className="mt-0.5 text-xs text-red-800">
-                          Khi xác nhận hủy, toàn bộ tồn kho của đơn này sẽ được hoàn lại tự động theo
-                          giao dịch ACID.
+                          Khi xác nhận hủy, toàn bộ tồn kho của đơn này sẽ được hoàn lại tự động vào
+                          kho.
                         </p>
                         <textarea
                           id="cancel-reason-input"

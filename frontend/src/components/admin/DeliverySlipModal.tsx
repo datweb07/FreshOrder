@@ -60,7 +60,7 @@ export function DeliverySlipModal({ order, onClose }: DeliverySlipModalProps) {
                 <span className="text-fresh-green">Order</span> Depot TP.HCM
               </p>
               <p className="mt-1 text-xs text-ink-secondary">
-                Kho Thực phẩm Sạch VietGAP / GlobalGAP / HACCP · Hotline: 1900-6868
+                Kho Thực phẩm Sạch VietGAP / GlobalGAP / HACCP · TP.HCM
               </p>
               <h3 className="mt-3 text-lg font-bold uppercase text-ink">
                 PHIẾU XUẤT KHO &amp; BIÊN BẢN GIAO NHẬN
