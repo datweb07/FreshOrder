@@ -1,0 +1,24 @@
+name: Render Keep-Alive Ping
+
+# Optional workflow to reduce Render Free Tier cold starts during demo days.
+# Set repository secret RENDER_HEALTH_URL = https://<your-render-service>.onrender.com/health
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render /health endpoint
+        env:
+          RENDER_HEALTH_URL: ${{ secrets.RENDER_HEALTH_URL }}
+        run: |
+          if [ -z "$RENDER_HEALTH_URL" ]; then
+            echo "RENDER_HEALTH_URL secret is not configured; skipping ping."
+            exit 0
+          fi
+          echo "Pinging $RENDER_HEALTH_URL ..."
+          curl --fail --silent --show-error --max-time 60 "$RENDER_HEALTH_URL"
+          echo ""

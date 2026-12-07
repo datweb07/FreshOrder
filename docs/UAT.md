@@ -1,6 +1,6 @@
-# Báo cáo Kiểm thử Chấp nhận Người dùng (UAT), Hiệu năng & Bảo mật — FreshOrder
+# Báo cáo Kiểm thử Chấp nhận Người dùng (UAT), Hiệu năng & Bảo mật - FreshOrder
 
-Tài liệu đối chiếu trực tiếp với **Bảng 8 (AT-01 → AT-08)** của chương Quản lý Chất lượng dự án **FreshOrder (Nhóm 02 – QLDA CNTT)**. Toàn bộ kịch bản API đã được kiểm chứng tự động trực tiếp trên **Supabase PostgreSQL (`app_backend`, RLS active)**.
+Tài liệu đối chiếu trực tiếp với **Bảng 8 (AT-01 → AT-08)** của chương Quản lý Chất lượng dự án **FreshOrder (Nhóm 02 - QLDA CNTT)**. Toàn bộ kịch bản API đã được kiểm chứng tự động trực tiếp trên **Supabase PostgreSQL (`app_backend`, RLS active)**.
 
 ---
 
@@ -27,9 +27,9 @@ Lệnh thực thi: `npm run test:load` (môi trường đo: máy local Việt Na
 
 | Kịch bản kiểm thử | Tổng Requests | Min (ms) | Avg (ms) | p50 (ms) | **p95 (ms)** | Lỗi 5xx | Throughput | Đánh giá mục tiêu NFR-01 |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| `GET /products` (50 VU × 3 đợt) — *Trước tối ưu (5 round-trip)* | 150 | 539 | 2.055 | 2.161 | **3.929** | 0 | 14,7 req/s | Chưa đạt (`> 2.000 ms`) |
-| `GET /products` (50 VU × 3 đợt) — **Sau tối ưu 1 query (`COUNT(*) OVER()`)** | 150 | **129** | **517** | **486** | **1.043** | **0** | **60,9 req/s** | **ĐẠT (`< 2.000 ms`, nhanh hơn 4,1×)** |
-| `POST /orders` tuần tự (local VN → Supabase SG) | 10 | 1.128 | 1.479 | 1.517 | 1.850 | 0 | — | Xem phân tích RTT vùng triển khai bên dưới |
+| `GET /products` (50 VU × 3 đợt) - *Trước tối ưu (5 round-trip)* | 150 | 539 | 2.055 | 2.161 | **3.929** | 0 | 14,7 req/s | Chưa đạt (`> 2.000 ms`) |
+| `GET /products` (50 VU × 3 đợt) - **Sau tối ưu 1 query (`COUNT(*) OVER()`)** | 150 | **129** | **517** | **486** | **1.043** | **0** | **60,9 req/s** | **ĐẠT (`< 2.000 ms`, nhanh hơn 4,1×)** |
+| `POST /orders` tuần tự (local VN → Supabase SG) | 10 | 1.128 | 1.479 | 1.517 | 1.850 | 0 | - | Xem phân tích RTT vùng triển khai bên dưới |
 | `POST /orders` **50 VU tranh chấp cùng 1 sản phẩm tồn = 10** | 50 | 1.016 | 7.736 | 8.184 | 10.814 | **0** | 4,5 req/s | **ĐẠT 100% FR-09 (chống bán vượt tồn)** |
 
 > **Kết quả kiểm chứng chống bán vượt tồn (`FR-09`):** Trong 50 request `POST /orders` bắn song song cùng thời điểm vào 1 sản phẩm tồn `10 kg` (mỗi đơn đặt `1 kg`):
@@ -38,7 +38,7 @@ Lệnh thực thi: `npm run test:load` (môi trường đo: máy local Việt Na
 > - **`0` lỗi server (`5xx`), `0` deadlock (`40P01`)**
 > - Tồn kho cuối cùng đúng **`0,00 kg`** (tuyệt đối không âm).
 
-> **Phân tích độ trễ `POST /orders` theo vùng mạng (NFR-01 `< 500 ms`):** Khi đo từ máy laptop tại Việt Nam sang Supabase Singapore (`ap-southeast-1`), mỗi vòng khứ hồi TCP/TLS tiêu tốn `~125 ms` (thể hiện ở `GET /products` 1 query Min = `129 ms`). Giao dịch ACID `POST /orders` gồm ~8 bước tuần tự (`BEGIN`, `set_config`, `restaurants`, `products FOR UPDATE`, `orders`, `order_items`, `UPDATE products`, `inventory_logs`, `COMMIT`), do đó tổng độ trễ WAN từ Việt Nam là `~1.128 ms`. Khi backend được deploy lên **Render Singapore (`region: singapore` trong `render.yaml`)** đặt cùng trung tâm dữ liệu với Supabase Singapore (`RTT nội vùng ~2–5 ms`), độ trễ `POST /orders` giảm xuống khoảng **`40–80 ms`**, đạt vượt mức yêu cầu `< 500 ms` của NFR-01. Sau khi deploy Render ở Giai đoạn 6, chạy lại:
+> **Phân tích độ trễ `POST /orders` theo vùng mạng (NFR-01 `< 500 ms`):** Khi đo từ máy laptop tại Việt Nam sang Supabase Singapore (`ap-southeast-1`), mỗi vòng khứ hồi TCP/TLS tiêu tốn `~125 ms` (thể hiện ở `GET /products` 1 query Min = `129 ms`). Giao dịch ACID `POST /orders` gồm ~8 bước tuần tự (`BEGIN`, `set_config`, `restaurants`, `products FOR UPDATE`, `orders`, `order_items`, `UPDATE products`, `inventory_logs`, `COMMIT`), do đó tổng độ trễ WAN từ Việt Nam là `~1.128 ms`. Khi backend được deploy lên **Render Singapore (`region: singapore` trong `render.yaml`)** đặt cùng trung tâm dữ liệu với Supabase Singapore (`RTT nội vùng ~2-5 ms`), độ trễ `POST /orders` giảm xuống khoảng **`40-80 ms`**, đạt vượt mức yêu cầu `< 500 ms` của NFR-01. Sau khi deploy Render ở Giai đoạn 6, chạy lại:
 > ```powershell
 > $env:API_URL="https://<render-domain>"; npm run test:load
 > # Hoặc chạy bằng k6:
@@ -49,7 +49,7 @@ Lệnh thực thi: `npm run test:load` (môi trường đo: máy local Việt Na
 
 ## 3. Kết quả Rà soát Bảo mật (`NFR-02`)
 
-Lệnh thực thi: `npm run audit:security` — **8/8 hạng mục PASS**:
+Lệnh thực thi: `npm run audit:security` - **8/8 hạng mục PASS**:
 
 | Mã | Hạng mục bảo mật | Kết quả | Minh chứng thực tế |
 |---|---|---|---|

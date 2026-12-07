@@ -336,7 +336,7 @@ export function AdminDebtsPage() {
                       <div className="flex flex-wrap items-center justify-between gap-2 bg-gray-50 px-4 py-3 text-xs">
                         <span className="flex items-center gap-1.5 font-bold text-ink">
                           <CalendarRange className="h-4 w-4 text-primary" />
-                          Chu kỳ tuần: {formatDateVN(cycle.cycle_start_date)} –{' '}
+                          Chu kỳ tuần: {formatDateVN(cycle.cycle_start_date)} -{' '}
                           {formatDateVN(cycle.cycle_end_date)} ({cycle.order_count} đơn)
                         </span>
                         <div className="flex flex-wrap items-center gap-4">
