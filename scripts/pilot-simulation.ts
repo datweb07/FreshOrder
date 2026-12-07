@@ -313,7 +313,7 @@ async function main() {
     console.log(`Tổng số đơn mô phỏng : ${PILOT_PLAN.length} (7 giao thành công + 1 hủy hoàn kho)`);
     console.log(`Tổng khối lượng giao : ${totalDeliveredWeight.toLocaleString('vi-VN')} kg`);
     console.log(`Tổng doanh thu giao  : ${totalDeliveredRevenue.toLocaleString('vi-VN')} ₫`);
-    console.log(`Số lỗi phát sinh     : ${errors} (Tỉ lệ lỗi: ${((errors / PILOT_PLAN.length) * 100).toFixed(1)}% — mục tiêu < 1%)`);
+    console.log(`Số lỗi phát sinh     : ${errors} (Tỉ lệ lỗi: ${((errors / PILOT_PLAN.length) * 100).toFixed(1)}% - mục tiêu < 1%)`);
 
     if (errors > 0) {
       process.exitCode = 1;

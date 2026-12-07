@@ -218,7 +218,7 @@ async function main() {
         'Throughput (req/s)': Number((prodStats.count / prodWallSec).toFixed(1)),
       },
       {
-        'Kịch bản': 'POST /orders (tuần tự — đo NFR-01)',
+        'Kịch bản': 'POST /orders (tuần tự - đo NFR-01)',
         Requests: baselineStats.count,
         'Min (ms)': baselineStats.minMs,
         'Avg (ms)': baselineStats.avgMs,

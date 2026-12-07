@@ -6,7 +6,7 @@ import { ProtectedRoute } from './components/layout/ProtectedRoute';
 import { ToastContainer } from './components/ui/ToastContainer';
 import { queryClient } from './lib/query-client';
 
-// B2B Portal screens (1–8)
+// B2B Portal screens (1-8)
 const LandingPage = lazy(() =>
   import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })),
 );
@@ -28,7 +28,7 @@ const OrdersHistoryPage = lazy(() =>
   import('./pages/OrdersHistoryPage').then((m) => ({ default: m.OrdersHistoryPage })),
 );
 
-// Supplier Admin Panel screens (9–12, code-split so Recharts never impacts B2B Portal bundle)
+// Supplier Admin Panel screens (9-12, code-split so Recharts never impacts B2B Portal bundle)
 const AdminLayout = lazy(() =>
   import('./components/layout/AdminLayout').then((m) => ({ default: m.AdminLayout })),
 );

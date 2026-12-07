@@ -1,5 +1,7 @@
-import { AlertTriangle, CheckCircle2, Info, Loader2, X, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Info, Loader2, RefreshCw, X, XCircle } from 'lucide-react';
 import { useToastStore, type ToastVariant } from '../../stores/toast-store';
+
+const API_BASE_URL = (import.meta.env.VITE_API_URL ?? 'http://localhost:4000').replace(/\/+$/, '');
 
 const VARIANT_STYLES: Record<
   ToastVariant,
@@ -28,7 +30,23 @@ const VARIANT_STYLES: Record<
 };
 
 export function ToastContainer() {
-  const { toasts, dismiss, serverWaking } = useToastStore();
+  const { toasts, dismiss, serverWaking, setServerWaking, push } = useToastStore();
+
+  const handleManualWake = async () => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/health`);
+      if (res.ok) {
+        setServerWaking(false);
+        push({ variant: 'success', title: 'Máy chủ FreshOrder đã sẵn sàng!' });
+      }
+    } catch {
+      push({
+        variant: 'warning',
+        title: 'Máy chủ đang khởi động lại (Render Free Tier)',
+        description: 'Vui lòng chờ thêm 15-30 giây rồi thử lại.',
+      });
+    }
+  };
 
   return (
     <>
@@ -36,10 +54,18 @@ export function ToastContainer() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2 text-sm font-medium text-ink shadow-search"
+          className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full border border-blue-200 bg-white px-4 py-2 text-sm font-medium text-ink shadow-search"
         >
-          <Loader2 className="h-4 w-4 animate-spin text-primary" aria-hidden="true" />
-          <span>Đang đánh thức máy chủ FreshOrder, vui lòng đợi vài giây...</span>
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-primary" aria-hidden="true" />
+          <span>Đang đánh thức máy chủ FreshOrder (có thể mất 15-30 giây)...</span>
+          <button
+            type="button"
+            onClick={() => void handleManualWake()}
+            className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-primary hover:bg-blue-100"
+          >
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+            Kiểm tra ngay
+          </button>
         </div>
       )}
 
